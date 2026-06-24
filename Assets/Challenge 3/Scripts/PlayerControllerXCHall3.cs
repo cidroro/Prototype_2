@@ -17,6 +17,7 @@ public class PlayerControllerXCHall3 : MonoBehaviour
     private AudioSource playerAudio;
     public AudioClip moneySound;
     public AudioClip explodeSound;
+    public AudioClip boing;
 
 
     // Start is called before the first frame update
@@ -65,6 +66,14 @@ public class PlayerControllerXCHall3 : MonoBehaviour
             playerAudio.PlayOneShot(moneySound, 1.0f);
             Destroy(other.gameObject);
 
+        }
+
+        if (other.gameObject.CompareTag("Ground"))
+        {
+           
+            
+            playerRb.AddForce(Vector3.up*10,ForceMode.Impulse);
+            playerAudio.PlayOneShot(boing, 1.0f);
         }
 
     }
