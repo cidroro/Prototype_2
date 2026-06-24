@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class SpawnManagerProt3 : MonoBehaviour
 {
+    private PlayerControllerProy3 playerControllerScript;
     public GameObject obstaclePrefab;
     public Vector3 spawnPos = new Vector3(25,0,0);
     public float startDelay = 2;
@@ -12,6 +13,7 @@ public class SpawnManagerProt3 : MonoBehaviour
     {
         InvokeRepeating("SpawnObstacle", startDelay, repeatRate);
         //Instantiate(obstaclePrefab, spawnPos, obstaclePrefab.transform.rotation);
+        playerControllerScript = GameObject.Find("Player").GetComponent<PlayerControllerProy3>();
     }
 
     // Update is called once per frame
@@ -22,6 +24,12 @@ public class SpawnManagerProt3 : MonoBehaviour
 
     void SpawnObstacle ()
     {
-        Instantiate(obstaclePrefab, spawnPos, obstaclePrefab.transform.rotation);
+
+        if (playerControllerScript.gameOver == false) 
+        {
+            Instantiate(obstaclePrefab, spawnPos, obstaclePrefab.transform.rotation);
+        }
+
+        
     }
 }
