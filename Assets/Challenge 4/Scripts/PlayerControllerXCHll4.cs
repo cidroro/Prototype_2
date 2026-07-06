@@ -8,7 +8,8 @@ public class PlayerControllerXCHll4 : MonoBehaviour
     private Rigidbody playerRb;
     private float speed = 500;
     private GameObject focalPoint;
-
+    private float turboBoost = 10;
+    public ParticleSystem turboSmoke;
 
 
     public bool hasPowerup;
@@ -38,6 +39,12 @@ public class PlayerControllerXCHll4 : MonoBehaviour
 
     void Update()
     {
+        if (Input.GetKeyDown(KeyCode.Space))
+        {
+            playerRb.AddForce(focalPoint.transform.forward * turboBoost, ForceMode.Impulse);
+            turboSmoke.Play();
+        }
+
         // Add force to player in direction of the focal point (and camera)
         float verticalInput = controls.Player.Move.ReadValue<Vector2>().y;
         playerRb.AddForce(focalPoint.transform.forward * verticalInput * speed * Time.deltaTime); 
@@ -55,6 +62,7 @@ public class PlayerControllerXCHll4 : MonoBehaviour
             Destroy(other.gameObject);
             hasPowerup = true;
             powerupIndicator.SetActive(true);
+            StartCoroutine(PowerupCooldown());
         }
     }
 
